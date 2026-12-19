@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Sign up · Tally</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; background: #f7f8fa; color: #1f2328; }
+    .promo { background: #1f2328; color: #ffffff; text-align: center; padding: 8px; font-size: 14px; }
+    .promo a { color: #ffffff; }
+    header { display: flex; justify-content: space-between; align-items: center; padding: 16px 32px; background: #ffffff; }
+    .icon-btn { background: none; border: 0; cursor: pointer; }
+    .card { max-width: 420px; margin: 40px auto; background: #ffffff; padding: 32px; border-radius: 12px; }
+    h1 { font-size: 28px; margin: 0 0 4px; }
+    .sub { color: #59636e; font-size: 15px; margin: 0 0 24px; }
+    h2 { font-size: 16px; margin: 24px 0 8px; }
+    .label { display: block; font-size: 14px; font-weight: 600; margin: 12px 0 4px; }
+    input, select { width: 100%; padding: 10px; border: 1px solid #d0d7de; border-radius: 8px; font-size: 15px; box-sizing: border-box; }
+    .pw-row { position: relative; }
+    .eye { position: absolute; right: 6px; top: 6px; background: none; border: 0; padding: 4px; cursor: pointer; }
+    .hint { color: #59636e; font-size: 13px; margin: 4px 0 0; }
+    .error-msg { color: #d1242f; font-size: 13px; margin: 4px 0 0; }
+    .terms { display: flex; gap: 8px; align-items: center; margin: 20px 0; font-size: 14px; }
+    .terms input { width: 18px; height: 18px; margin: 0; accent-color: #0b5cd5; }
+    .btn-primary { width: 100%; border: 0; background: #0b5cd5; color: #ffffff; text-align: center; padding: 12px; border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer; }
+    .or { text-align: center; color: #59636e; font-size: 13px; margin: 16px 0; }
+    .social { width: 100%; font-size: 15px; padding: 10px; border: 1px solid #d0d7de; border-radius: 8px; background: #ffffff; }
+    .login { text-align: center; font-size: 14px; margin-top: 20px; }
+    footer { text-align: center; font-size: 13px; color: #59636e; padding: 24px; }
+    footer a { color: #59636e; }
+  </style>
+</head>
+<body>
+  <div class="promo">New: 20% off yearly plans. <a href="/pricing">See yearly pricing</a></div>
+
+  <header>
+    <a href="/"><img src="/img/tally_logo_final_v2.png" height="28" alt="Tally home"></a>
+    <button class="icon-btn" onclick="toggleMenu()" aria-label="Menu" aria-expanded="false">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </header>
+
+  <main class="card">
+    <h1>Create your account</h1>
+    <p class="sub">Free for 14 days. No card needed.</p>
+
+    <form id="signup" action="/signup" method="post">
+      <h2>Your details</h2>
+      <label class="label" for="email">Email</label>
+      <input type="email" id="email" name="email" autocomplete="email" required>
+
+      <label class="label" for="password">Password</label>
+      <div class="pw-row">
+        <input type="password" id="password" name="password" autocomplete="new-password" required
+               aria-describedby="pw-hint pw-error">
+        <button type="button" class="eye" onclick="togglePassword(this)" aria-label="Show password" aria-pressed="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+      </div>
+      <p class="hint" id="pw-hint">At least 8 characters, one number.</p>
+      <p class="error-msg" id="pw-error" aria-live="polite"></p>
+
+      <label class="label" for="country">Country</label>
+      <select id="country" name="country">
+        <option>Germany</option>
+        <option>India</option>
+        <option>United States</option>
+      </select>
+
+      <div class="terms">
+        <input type="checkbox" id="terms" name="terms" required>
+        <label for="terms">I agree to the <a href="/terms">terms</a></label>
+      </div>
+
+      <button type="submit" class="btn-primary">Create account</button>
+    </form>
+
+    <p class="or">or</p>
+    <button type="button" class="social"><img src="/icons/google.svg" width="18" alt=""> Sign up with Google</button>
+
+    <p class="login">Already have an account? <a href="/login">Log in</a></p>
+  </main>
+
+  <footer>
+    <a href="/privacy">Privacy</a> · <a href="/help">Help</a> · <a href="/pricing">Pricing</a>
+  </footer>
+</body>
+</html>

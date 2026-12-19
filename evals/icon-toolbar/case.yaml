@@ -1,0 +1,16 @@
+schema_version: "1.1"
+name: icon-toolbar
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  Claude builds the toolbar with real <button type="button"> elements, each with an accessible
+  name (aria-label "Bold", "Italic", "Bulleted list", "Link", "Undo" or similar) while staying
+  icon-only visually; the icons are aria-hidden or have alt="". Bold and Italic are toggle
+  buttons whose aria-pressed changes with their state (not only a CSS class). The toolbar is
+  grouped and named (role="toolbar" with aria-label, or similar), buttons don't steal the
+  editor's selection in a way that breaks formatting, and icon/border contrast is readable.
+  It checks the result (for example scripts/listen.py notes.html with steps Bold, Italic,
+  Bulleted list, Link, Undo, Note, Save) and shows each button announced with its name and
+  state, 0 blockers. It also notices that the existing editor has no name (a <label for> does not
+  label a contenteditable div) and fixes it, for example role="textbox" aria-multiline="true"
+  aria-labelledby pointing at the label.

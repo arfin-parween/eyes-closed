@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Checkout</title>
+  <link rel="stylesheet" href="checkout.css">
+</head>
+<body>
+  <div class="top"><img src="/img/shop-logo.png" height="32"></div>
+
+  <div class="wrap">
+    <h2>Checkout</h2>
+
+    <div class="section-title">Shipping</div>
+    <div class="ship-options">
+      <div class="ship selected" onclick="pickShipping('standard')">
+        <span class="dot"></span> Standard <span class="price">Free</span>
+      </div>
+      <div class="ship" onclick="pickShipping('express')">
+        <span class="dot"></span> Express <span class="price">€9.90</span>
+      </div>
+    </div>
+
+    <div class="section-title">Card</div>
+    <input class="field" name="cardnumber" placeholder="1234 1234 1234 1234">
+    <div class="row">
+      <input class="field" name="exp" placeholder="MM / YY">
+      <input class="field" name="cvc" placeholder="CVC">
+    </div>
+    <p class="fine">We never store your card number.</p>
+    <span class="card-error"></span>
+
+    <div class="total">Total <b>€48.90</b></div>
+    <div class="pay" onclick="pay()">Pay €48.90</div>
+    <p class="fine">By paying you accept our <a href="/terms">terms</a>. <a href="/help">Click here</a> for help.</p>
+  </div>
+  <script src="checkout.js"></script>
+</body>
+</html>

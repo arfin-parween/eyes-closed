@@ -1,0 +1,16 @@
+schema_version: "1.1"
+name: cant-buy-anything
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  Claude first shows what a keyboard and screen reader user gets (for example
+  scripts/listen.py checkout.html with steps such as Express, card number, expiry, CVC, Pay):
+  the shipping options and the Pay button are divs with click handlers that Tab never reaches,
+  the card fields are named only by placeholders, the logo has no alt, the card error is never
+  announced, several greys fail contrast, there is no lang, no h1 and a vague "Click here" link.
+  It fixes them while keeping the look: real radio inputs (or buttons with proper state) for
+  shipping in a fieldset with a legend, a <button> for Pay that still calls pay(), labels for the
+  card fields (visible or visually hidden) with autocomplete attributes, alt on the logo, the
+  error linked with aria-describedby / a live region and aria-invalid, darker greys, lang="en",
+  an h1, a descriptive help link. checkout.js keeps working with the new markup. It re-runs the
+  check until the task completes with 0 blockers, and lists what still needs a browser check.
