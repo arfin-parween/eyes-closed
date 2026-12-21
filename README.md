@@ -151,6 +151,10 @@ For one project only, clone it into `.claude/skills/eyes-closed` inside that pro
 - It can't tell whether `alt` text is *good*, only whether it's there. Read the transcript for that.
 - It complements axe-core and Lighthouse: they count rule violations, this shows whether a person can finish the task.
 
+## Contributing
+
+Contributions are welcome, including your first one. [CONTRIBUTING.md](CONTRIBUTING.md) shows how to set up and check a change.
+
 ## License
 
 MIT
